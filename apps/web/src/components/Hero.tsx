@@ -25,19 +25,27 @@ export default function Hero() {
   }
 
   return (
-    <section id="accueil" className="relative isolate overflow-hidden bg-linear-to-r from-pink-50 via-white to-sky-50">
-      <div className="absolute -left-32 top-10 h-80 w-80 rounded-full bg-pink-200/30 blur-3xl" />
-      <div className="absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-blue-200/40 blur-3xl" />
+    <section id="accueil" className="relative isolate overflow-hidden bg-pink-100">
+      <img
+        src="/images/sallerose.jpg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center brightness-110"
+      />
+      <div className="absolute inset-0 bg-blue-950/25" aria-hidden="true" />
+      <div className="absolute inset-0 bg-linear-to-r from-blue-950/45 via-blue-950/15 to-transparent" aria-hidden="true" />
+      <div className="absolute -left-32 top-10 h-80 w-80 rounded-full bg-pink-200/20 blur-3xl" />
+      <div className="absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-blue-200/20 blur-3xl" />
 
       <div className="relative mx-auto grid min-h-130 max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 sm:py-12 lg:grid-cols-[0.92fr_1.08fr] lg:px-10">
         <div className="relative z-10 py-4 lg:py-8">
-          <span className="mb-5 inline-flex items-center rounded-full border border-pink-200 bg-white/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-pink-600 shadow-sm backdrop-blur">
+          <span className="mb-5 inline-flex items-center rounded-full border border-white/30 bg-white/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white shadow-sm backdrop-blur">
             Votre intérieur, sublimé
           </span>
 
-          <h1 className="font-serif text-4xl font-bold leading-[1.08] text-blue-950 sm:text-5xl md:text-6xl lg:text-[4.25rem]">
+          <h1 className="font-serif text-4xl font-bold leading-[1.08] text-white drop-shadow-sm sm:text-5xl md:text-6xl lg:text-[4.25rem]">
             {title[0]} <br />
-            {title[1]} <span className="relative text-pink-500">
+            {title[1]} <span className="relative text-pink-300">
               {accent}
               <svg className="absolute -bottom-3 left-0 w-full text-pink-300" viewBox="0 0 220 18" fill="none" aria-hidden="true">
                 <path d="M3 13C54 2 145 3 217 10" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
@@ -45,11 +53,11 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="mt-6 max-w-xl font-serif text-base italic leading-relaxed text-slate-700 sm:mt-7 sm:text-lg">
+          <p className="mt-6 max-w-xl font-serif text-base italic leading-relaxed text-white/90 sm:mt-7 sm:text-lg">
             {description}
           </p>
 
-          <ul className="mt-7 grid gap-3 text-sm text-slate-700 sm:grid-cols-1">
+          <ul className="mt-7 grid gap-3 text-sm text-white/90 sm:grid-cols-1">
             {benefits.map((item) => (
               <li key={item} className="flex items-center gap-3 font-medium">
                 <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-pink-500 text-white shadow-sm shadow-pink-200">
@@ -61,13 +69,13 @@ export default function Hero() {
           </ul>
 
           <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-            <PinkButton className="px-7 py-3 shadow-pink-200" href="#services">
+            <PinkButton className="justify-center px-7 py-3 shadow-lg shadow-pink-900/30" href="#services">
               {primaryCta} <ArrowRight size={16} />
             </PinkButton>
-            <a href="#realisations" className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-6 py-3 text-sm font-semibold text-blue-900 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50">
+            <a href="#realisations" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3 text-sm font-semibold text-white shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-white/70 hover:bg-white/20">
               {secondaryCta}
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-blue-50">
-                <Play size={13} className="fill-blue-600 text-blue-600" />
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-white/20">
+                <Play size={13} className="fill-white text-white" />
               </span>
             </a>
           </div>

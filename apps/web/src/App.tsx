@@ -1,5 +1,5 @@
 import { Footer, Gallery, Header, Hero, Realisations, Services, TopBar } from './components'
-import { FloatingWhatsApp } from './components/ui'
+import { FloatingWhatsApp, ScrollToTop } from './components/ui'
 
 const sections = [Services, Realisations, Gallery]
 
@@ -13,6 +13,7 @@ export default function App() {
         {sections.map((Section, index) => <Section key={index} />)}
       </main>
       <Footer />
+      <ScrollToTop />
       <FloatingWhatsApp />
     </div>
   )

@@ -1,15 +1,28 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, Menu, Send, X } from 'lucide-react'
 import { site, whatsappLink } from '../data/site'
 import { Logo, PinkButton } from './ui'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
+  const barRef = useRef<HTMLDivElement>(null)
   const devisHref = whatsappLink("Bonjour, je souhaite demander un devis pour un projet de décoration.")
 
+  useEffect(() => {
+    const bar = barRef.current
+    if (!bar) return
+    const update = () => {
+      document.documentElement.style.setProperty('--header-height', `${bar.offsetHeight}px`)
+    }
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(bar)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <header className="sticky top-0 z-30 bg-white/90 shadow-sm backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:gap-6 sm:px-6">
+    <header className="sticky top-0 z-40 w-full bg-white/90 shadow-sm backdrop-blur">
+      <div ref={barRef} className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:gap-6 sm:px-6">
         <Logo />
         <nav className="hidden items-center gap-4 text-sm font-medium text-blue-900 xl:flex">
           {site.nav.map((item) => (

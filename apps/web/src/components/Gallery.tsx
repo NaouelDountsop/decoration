@@ -5,6 +5,8 @@ import { WhatsAppLogo } from './ui'
 import {
 	ArrowRight,
 	BedDouble,
+	ChevronDown,
+	ChevronUp,
 	Flame,
 	Gem,
 	Handshake,
@@ -302,6 +304,7 @@ type Props = { products?: Product[] }
 export default function Gallery({ products = PRODUCTS }: Props) {
 	const [active, setActive] = useState<Category>('all')
 	const [zoomed, setZoomed] = useState<Product | null>(null)
+	const [expanded, setExpanded] = useState(false)
 
 	useEffect(() => {
 		if (!zoomed) return
@@ -316,11 +319,13 @@ export default function Gallery({ products = PRODUCTS }: Props) {
 		() => (active === 'all' ? products : products.filter((p) => p.category === active)),
 		[active, products],
 	)
+	const displayed = expanded ? visible : visible.slice(0, 3)
+	const hasMore = visible.length > 3
 
 	return (
 		<section
 			id="galerie"
-			className="relative w-full overflow-hidden"
+			className="relative w-full overflow-x-clip"
 			style={{ background: '#fff' }}
 		>
 
@@ -388,7 +393,12 @@ export default function Gallery({ products = PRODUCTS }: Props) {
 					Découvrez nos articles de décoration et passez commande en nous contactant
 				</p>
 
-				<div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4" role="tablist">
+				<div
+					className="sticky z-20 -mx-5 mt-8 border-b border-pink-100 bg-white/95 px-5 py-3 backdrop-blur sm:py-4 md:-mx-8 md:px-8"
+					style={{ top: 'var(--header-height, 64px)' }}
+					role="tablist"
+				>
+					<div className="no-scrollbar flex items-center justify-start gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center sm:gap-4 sm:overflow-visible sm:pb-0">
 					{FILTERS.map((f) => {
 						const isActive = active === f.id
 						return (
@@ -397,8 +407,11 @@ export default function Gallery({ products = PRODUCTS }: Props) {
 								type="button"
 								role="tab"
 								aria-selected={isActive}
-								onClick={() => setActive(f.id)}
-								className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-all hover:-translate-y-0.5 sm:gap-3 sm:px-6 sm:py-3.5 sm:text-[17px]"
+								onClick={() => {
+									setActive(f.id)
+									setExpanded(false)
+								}}
+								className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-semibold transition-all hover:-translate-y-0.5 sm:gap-3 sm:px-6 sm:py-3.5 sm:text-[17px]"
 								style={
 									isActive
 										? { backgroundColor: PINK, color: '#fff', boxShadow: '0 10px 22px rgba(240,20,140,0.35)' }
@@ -415,13 +428,26 @@ export default function Gallery({ products = PRODUCTS }: Props) {
 							</button>
 						)
 					})}
+					</div>
 				</div>
 
 				<div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-					{visible.map((p) => (
+					{displayed.map((p) => (
 						<ProductCard key={p.title} product={p} onZoom={setZoomed} />
 					))}
 				</div>
+				{hasMore && (
+					<div className="mt-8 flex justify-center">
+						<button
+							type="button"
+							onClick={() => setExpanded((value) => !value)}
+							className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white px-6 py-3 text-sm font-semibold text-pink-600 shadow-sm transition hover:-translate-y-0.5 hover:bg-pink-50"
+						>
+							{expanded ? 'Voir moins' : 'Voir plus'}
+							{expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+						</button>
+					</div>
+				)}
 				{visible.length === 0 && (
 					<p className="mt-10 text-center text-[18px]" style={{ color: NAVY }}>
 						De nouveaux articles arrivent bientôt dans cette catégorie.

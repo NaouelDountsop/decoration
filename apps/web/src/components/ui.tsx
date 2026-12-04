@@ -1,5 +1,5 @@
 import type { MouseEventHandler, ReactNode } from 'react'
-import { ArrowRight, Check, Home } from 'lucide-react'
+import { ArrowRight, ArrowUp, Check, Home } from 'lucide-react'
 import { site, whatsappLink } from '../data/site'
 
 export function Logo({ light = false }: { light?: boolean }) {
@@ -93,6 +93,19 @@ export function WhatsAppLogo({ className }: { className?: string }) {
         d="M22.6 19.2c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.6s-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 3.4 1.4 3.4.9 4 .9.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4Z"
       />
     </svg>
+  )
+}
+
+export function ScrollToTop() {
+  return (
+    <button
+      type="button"
+      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      aria-label="Revenir en haut de la page"
+      className="fixed bottom-20 right-4 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-pink-500 text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition-transform hover:-translate-y-1 hover:bg-pink-600 sm:bottom-24 sm:right-6 sm:h-14 sm:w-14"
+    >
+      <ArrowUp className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2.5} />
+    </button>
   )
 }
 
