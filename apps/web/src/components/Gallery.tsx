@@ -319,8 +319,8 @@ export default function Gallery({ products = PRODUCTS }: Props) {
 		() => (active === 'all' ? products : products.filter((p) => p.category === active)),
 		[active, products],
 	)
-	const displayed = expanded ? visible : visible.slice(0, 3)
-	const hasMore = visible.length > 3
+	const displayed = active === 'all' || expanded ? visible : visible.slice(0, 3)
+	const hasMore = active !== 'all' && visible.length > 3
 
 	return (
 		<section
