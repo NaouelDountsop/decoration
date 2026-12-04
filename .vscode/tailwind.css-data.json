@@ -1,0 +1,41 @@
+{
+  "version": 1.1,
+  "atDirectives": [
+    {
+      "name": "@apply",
+      "description": "Tailwind CSS directive for applying utility classes within custom CSS."
+    },
+    {
+      "name": "@config",
+      "description": "Tailwind CSS directive for loading a JavaScript configuration file."
+    },
+    {
+      "name": "@custom-variant",
+      "description": "Tailwind CSS directive for defining a custom variant."
+    },
+    {
+      "name": "@plugin",
+      "description": "Tailwind CSS directive for loading a plugin."
+    },
+    {
+      "name": "@reference",
+      "description": "Tailwind CSS directive for referencing utilities without emitting them."
+    },
+    {
+      "name": "@source",
+      "description": "Tailwind CSS directive for explicitly adding source files to scan."
+    },
+    {
+      "name": "@theme",
+      "description": "Tailwind CSS directive for defining design tokens and theme variables."
+    },
+    {
+      "name": "@utility",
+      "description": "Tailwind CSS directive for defining a custom utility."
+    },
+    {
+      "name": "@variant",
+      "description": "Tailwind CSS directive for defining a custom variant."
+    }
+  ]
+}
