@@ -8,7 +8,7 @@ export default function Services() {
 	return (
 		<section id="services" className="relative overflow-hidden bg-[#fff8fc] pb-8 sm:pb-10">
 			<div className="relative mx-auto grid max-w-350 items-stretch px-4 pt-4 sm:px-6 lg:grid-cols-[48%_52%] lg:px-8 lg:pt-6">
-				<div className="relative z-10 flex min-h-90 flex-col justify-start rounded-2xl border border-pink-100 bg-white/60 p-4 sm:p-6 lg:min-h-105 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:pr-14 xl:pr-20">
+				<div className="relative z-10 flex flex-col justify-start rounded-2xl border border-pink-100 bg-white/60 p-4 sm:p-6 lg:min-h-105 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:pr-14 xl:pr-20">
 					<div className="mb-6 flex items-center gap-3">
 						<span className="grid h-11 w-11 place-items-center rounded-full bg-white text-[#f59e0b] shadow-sm">
 							<span className="grid grid-cols-2 gap-1">
@@ -23,7 +23,7 @@ export default function Services() {
 						</span>
 					</div>
 
-					<h2 className="font-serif text-5xl font-bold leading-[1.04] sm:text-6xl lg:text-[68px]" style={{ color: NAVY }}>
+					<h2 className="font-serif text-4xl font-bold leading-[1.06] sm:text-5xl md:text-6xl lg:text-[68px]" style={{ color: NAVY }}>
 						Des solutions déco
 						<br />
 						pour tous{' '}
@@ -62,8 +62,8 @@ export default function Services() {
 						</a>
 						<a
 							href="#realisations"
-						className="inline-flex items-center gap-3 rounded-full bg-white px-7 py-3.5 text-sm font-semibold shadow-sm transition hover:-translate-y-1"
-						style={{ color: NAVY }}
+							className="inline-flex items-center gap-3 rounded-full bg-white px-7 py-3.5 text-sm font-semibold shadow-sm transition hover:-translate-y-1"
+							style={{ color: NAVY }}
 						>
 							<span
 								className="grid h-7 w-7 place-items-center rounded-full text-white"
@@ -76,7 +76,7 @@ export default function Services() {
 					</div>
 				</div>
 
-				<div className="relative h-100 w-full self-center overflow-hidden rounded-2xl lg:h-120 lg:rounded-l-[5rem]">
+				<div className="relative h-72 w-full self-center overflow-hidden rounded-2xl sm:h-96 lg:h-120 lg:rounded-l-[5rem]">
 					<img
 						src="/images/round cushions.jpg"
 						alt="Salon décoré avec coussins ronds"

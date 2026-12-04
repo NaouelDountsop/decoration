@@ -9,9 +9,9 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-30 bg-white/90 shadow-sm backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:gap-6 sm:px-6">
         <Logo />
-        <nav className="hidden items-center gap-5 text-sm font-medium text-blue-900 lg:flex">
+        <nav className="hidden items-center gap-4 text-sm font-medium text-blue-900 xl:flex">
           {site.nav.map((item) => (
             <a
               key={item.label}
@@ -36,14 +36,14 @@ export default function Header() {
             aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-pink-500 text-white shadow-sm lg:hidden"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-pink-500 text-white shadow-sm xl:hidden"
           >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
       {open && (
-        <nav className="border-t border-pink-100 bg-white px-6 py-4 lg:hidden">
+        <nav className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-pink-100 bg-white px-4 py-4 sm:px-6 xl:hidden">
           {site.nav.map((item) => (
             <a
               key={item.label}

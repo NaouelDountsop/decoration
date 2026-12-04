@@ -361,7 +361,7 @@ export default function Gallery({ products = PRODUCTS }: Props) {
 					</span>
 				</div>
 
-				<h2 className="font-serif text-5xl font-bold leading-[1.04] sm:text-6xl lg:text-[68px]" style={{ color: NAVY }}>
+				<h2 className="font-serif text-4xl font-bold leading-[1.06] sm:text-5xl md:text-6xl lg:text-[68px]" style={{ color: NAVY }}>
 					Notre galerie
 					<br />
 					pour tous{' '}
@@ -398,7 +398,7 @@ export default function Gallery({ products = PRODUCTS }: Props) {
 								role="tab"
 								aria-selected={isActive}
 								onClick={() => setActive(f.id)}
-								className="inline-flex items-center gap-3 rounded-full px-6 py-3.5 text-[17px] font-semibold transition-all hover:-translate-y-0.5"
+								className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-all hover:-translate-y-0.5 sm:gap-3 sm:px-6 sm:py-3.5 sm:text-[17px]"
 								style={
 									isActive
 										? { backgroundColor: PINK, color: '#fff', boxShadow: '0 10px 22px rgba(240,20,140,0.35)' }
@@ -417,7 +417,7 @@ export default function Gallery({ products = PRODUCTS }: Props) {
 					})}
 				</div>
 
-				<div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+				<div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 					{visible.map((p) => (
 						<ProductCard key={p.title} product={p} onZoom={setZoomed} />
 					))}
@@ -458,21 +458,21 @@ export default function Gallery({ products = PRODUCTS }: Props) {
 						href={whatsappLink("Bonjour, j'aimerais avoir des informations sur vos articles.")}
 						target="_blank"
 						rel="noopener noreferrer"
-						className="group relative flex items-center rounded-full py-4 pl-28 pr-6 text-white transition-transform hover:scale-[1.02]"
+						className="group relative flex items-center rounded-full py-4 pl-24 pr-4 text-white transition-transform hover:scale-[1.02] sm:pl-28 sm:pr-6"
 						style={{
 							background: `linear-gradient(90deg, ${PINK}, #ff3aa5)`,
 							boxShadow: '0 14px 30px rgba(240,20,140,0.4)',
 						}}
 					>
 						<span
-							className="absolute -left-2 top-1/2 flex h-[104px] w-[104px] -translate-y-1/2 items-center justify-center rounded-full bg-white"
+							className="absolute -left-2 top-1/2 flex h-20 w-20 -translate-y-1/2 items-center justify-center rounded-full bg-white sm:h-[104px] sm:w-[104px]"
 							style={{ boxShadow: '0 8px 20px rgba(0,0,0,0.15)' }}
 						>
-							<WhatsAppLogo className="h-[84px] w-[84px]" />
+							<WhatsAppLogo className="h-16 w-16 sm:h-[84px] sm:w-[84px]" />
 						</span>
-						<span className="flex-1 leading-tight">
-							<span className="block text-[16px]">Besoin d’un article ?</span>
-							<span className="block text-[20px] font-bold">Contactez-nous sur WhatsApp</span>
+						<span className="min-w-0 flex-1 leading-tight">
+							<span className="block text-sm sm:text-[16px]">Besoin d’un article ?</span>
+							<span className="block text-base font-bold sm:text-[20px]">Contactez-nous sur WhatsApp</span>
 						</span>
 						<span className="ml-3 flex h-10 w-10 items-center justify-center rounded-full bg-white" style={{ color: PINK }}>
 							<ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" strokeWidth={2.5} />

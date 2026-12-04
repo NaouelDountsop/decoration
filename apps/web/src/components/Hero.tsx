@@ -29,13 +29,13 @@ export default function Hero() {
       <div className="absolute -left-32 top-10 h-80 w-80 rounded-full bg-pink-200/30 blur-3xl" />
       <div className="absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-blue-200/40 blur-3xl" />
 
-      <div className="relative mx-auto grid min-h-130 max-w-7xl items-center gap-10 px-6 py-12 lg:grid-cols-[0.92fr_1.08fr] lg:px-10">
+      <div className="relative mx-auto grid min-h-130 max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 sm:py-12 lg:grid-cols-[0.92fr_1.08fr] lg:px-10">
         <div className="relative z-10 py-4 lg:py-8">
           <span className="mb-5 inline-flex items-center rounded-full border border-pink-200 bg-white/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-pink-600 shadow-sm backdrop-blur">
             Votre intérieur, sublimé
           </span>
 
-          <h1 className="font-serif text-5xl font-bold leading-[1.05] text-blue-950 sm:text-6xl lg:text-[4.25rem]">
+          <h1 className="font-serif text-4xl font-bold leading-[1.08] text-blue-950 sm:text-5xl md:text-6xl lg:text-[4.25rem]">
             {title[0]} <br />
             {title[1]} <span className="relative text-pink-500">
               {accent}
@@ -45,7 +45,7 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="mt-7 max-w-xl font-serif text-lg italic leading-relaxed text-slate-700">
+          <p className="mt-6 max-w-xl font-serif text-base italic leading-relaxed text-slate-700 sm:mt-7 sm:text-lg">
             {description}
           </p>
 
@@ -60,7 +60,7 @@ export default function Hero() {
             ))}
           </ul>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <PinkButton className="px-7 py-3 shadow-pink-200" href="#services">
               {primaryCta} <ArrowRight size={16} />
             </PinkButton>

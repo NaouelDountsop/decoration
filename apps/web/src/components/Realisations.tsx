@@ -193,7 +193,7 @@ export default function Realisations({
 					</span>
 				</div>
 
-				<h2 className="font-serif text-5xl font-bold leading-[1.04] sm:text-6xl lg:text-[68px]" style={{ color: NAVY }}>
+				<h2 className="font-serif text-4xl font-bold leading-[1.06] sm:text-5xl md:text-6xl lg:text-[68px]" style={{ color: NAVY }}>
 					Des réalisations
 					<br />
 					pour tous{' '}
@@ -237,7 +237,7 @@ export default function Realisations({
 						flip
 					/>
 
-					<div className="relative mx-auto h-[220px] w-full sm:h-[360px] lg:h-[470px]">
+					<div className="relative mx-auto h-[260px] w-full sm:h-[360px] lg:h-[470px]">
 						{items.map((item, i) => {
 							const offset = relativeOffset(i, current, total)
 							const isCenter = offset === 0
@@ -245,7 +245,7 @@ export default function Realisations({
 								<figure
 									key={item.src}
 									onClick={() => (offset === -1 ? prev() : offset === 1 ? next() : setZoomed(true))}
-									className="absolute overflow-hidden rounded-[18px] bg-white transition-all duration-700 ease-out sm:rounded-[28px]"
+									className={`realisation-slide ${isCenter ? 'realisation-slide--center' : 'realisation-slide--side'} absolute overflow-hidden rounded-[18px] bg-white transition-all duration-700 ease-out sm:rounded-[28px]`}
 									style={{
 										...slotStyle(offset),
 										border: `${isCenter ? 5 : 4}px solid ${isCenter ? '#fde9c2' : '#fff3dc'}`,
@@ -315,7 +315,7 @@ export default function Realisations({
 				<button
 					type="button"
 					onClick={() => setShowAll((value) => !value)}
-					className="mt-8 inline-flex self-center items-center gap-3 rounded-full px-9 py-4 text-[17px] font-semibold text-white transition-transform hover:-translate-y-0.5"
+					className="mt-8 inline-flex self-center items-center gap-3 rounded-full px-6 py-3.5 text-base font-semibold text-white transition-transform hover:-translate-y-0.5 sm:px-9 sm:py-4 sm:text-[17px]"
 					style={{
 						backgroundColor: PINK,
 						boxShadow: '0 12px 26px rgba(238,26,133,0.35)',

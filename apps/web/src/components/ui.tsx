@@ -4,13 +4,13 @@ import { site, whatsappLink } from '../data/site'
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <div className="flex items-center gap-3">
-      <Home className="h-12 w-12 text-pink-500" strokeWidth={1.5} />
-      <div>
-        <p className={`font-serif text-2xl font-bold leading-none ${light ? 'text-white' : 'text-blue-900'}`}>
+    <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+      <Home className="h-10 w-10 shrink-0 text-pink-500 sm:h-12 sm:w-12" strokeWidth={1.5} />
+      <div className="min-w-0">
+        <p className={`font-serif text-xl font-bold leading-none sm:text-2xl ${light ? 'text-white' : 'text-blue-900'}`}>
           {site.brand.name} <span className="text-pink-500">{site.brand.accent}</span>
         </p>
-        <p className={`mt-1 text-xs italic ${light ? 'text-white/80' : 'text-blue-900'}`}>
+        <p className={`mt-1 text-[11px] italic leading-snug sm:text-xs ${light ? 'text-white/80' : 'text-blue-900'}`}>
           {site.brand.tagline}
         </p>
       </div>
@@ -103,9 +103,9 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contactez-nous sur WhatsApp"
-      className="fixed bottom-6 right-6 z-50 flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-[0_10px_30px_rgba(0,0,0,0.22)] transition-transform hover:scale-110"
+      className="fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-[0_10px_30px_rgba(0,0,0,0.22)] transition-transform hover:scale-110 sm:bottom-6 sm:right-6 sm:h-16 sm:w-16"
     >
-      <WhatsAppLogo className="h-11 w-11" />
+      <WhatsAppLogo className="h-10 w-10 sm:h-11 sm:w-11" />
     </a>
   )
 }
